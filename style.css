@@ -1,0 +1,170 @@
+/* ===== Base / Theme ===== */
+body {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #0f1b2b, #070b12);
+  font-family: 'Courier New', Courier, monospace;
+  color: hsl(167, 100%, 50%);
+}
+
+/* universal hide utility so JS can hide ANYTHING safely */
+.hidden { display: none !important; }
+
+/* ===== Canvas ===== */
+#game {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0; /* keep canvas under UI layers */
+}
+
+/* ===== HUD ===== */
+#ui {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  text-shadow: 0 0 6px hsl(167, 100%, 50%);
+  z-index: 10; /* ensure above canvas */
+}
+
+#hudExtra {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 10; /* above canvas, below menus */
+  display: grid;
+  gap: 4px;
+  text-align: right;
+  font-size: 0.95rem;
+  color: hsl(165, 100%, 92%);
+  text-shadow: 0 0 6px hsl(167, 100%, 50%);
+}
+
+/* ===== Main Menu ===== */
+#menu {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  font-size: 1.2rem;
+  z-index: 20;           /* above HUD/canvas */
+  pointer-events: auto;  /* accept clicks when visible */
+}
+#menu.hidden { pointer-events: none; }
+
+#menu h1 {
+  color: hsl(167, 100%, 50%);
+  font-size: 3rem;
+  text-shadow: 0 0 15px hsl(167, 100%, 50%);
+}
+
+/* Buttons */
+button {
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: transparent;
+  color: hsl(167, 100%, 50%);
+  border: 2px solid hsl(167, 100%, 50%);
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+button:hover {
+  background: hsl(167, 100%, 50%);
+  color: #000;
+}
+
+/* ===== Tabs & Shop ===== */
+#menuTabs {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+.tab {
+  padding: 8px 14px;
+  border: 1px solid hsl(167, 100%, 50%);
+  background: transparent;
+  color: hsl(167, 100%, 50%);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.tab.active {
+  background: hsl(167, 100%, 50%);
+  color: #000;
+}
+
+#shopPanel {
+  margin-top: 12px;
+  max-width: 720px;
+}
+#shopPanel.hidden { display: none; }
+
+.shopRow {
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid hsl(201, 42%, 18%);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0,0,0,0.35);
+}
+.shopRow button {
+  border-color: hsl(180, 100%, 80%);
+  color: hsl(180, 100%, 80%);
+}
+
+/* ===== Pause Overlay ===== */
+#pauseMenu.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: grid;
+  place-items: center;
+  color: #e7f7ff;
+  z-index: 30; /* sits above #menu when shown */
+}
+.overlay.hidden { display: none; }
+
+#pauseMenu .btnRow {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* ===== In-Run Upgrades ===== */
+#runUpgrades {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  z-index: 15;
+  display: flex;
+  gap: 8px;
+  background: rgba(0,0,0,0.5);
+  padding: 8px 10px;
+  border: 1px solid hsl(201, 42%, 18%);
+  border-radius: 10px;
+}
+#runUpgrades.hidden { display: none; }
+#runUpgrades button {
+  border-color: hsl(167, 100%, 50%);
+  color: hsl(167, 100%, 50%);
+}
+#runUpgrades button:hover {
+  background: rgba(0, 255, 198, 0.15);
+  box-shadow: 0 0 10px hsl(167, 100%, 60%), 0 0 25px hsl(167, 100%, 60%);
+  color: hsl(167, 100%, 90%);
+  border-color: hsl(167, 100%, 70%);
+  transition: 0.2s ease-in-out;
+}
+
