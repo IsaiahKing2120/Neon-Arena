@@ -1,76 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neon Arena</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <!-- viewport kept for desktop; no mobile work yet -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Arena</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <canvas id="game"></canvas>
+  <!-- ===== GAME CANVAS  ===== -->
+  <canvas id="game"></canvas>
 
-    <div id="ui">
-        <p> HP: <span id="hp">100</span></p>
-        <p> Score: <span id="score">0</span></p>
-        <p> Best: <span id="best">0</span></p>
-        <p> Best Time: <span id="bestTime">00:00</span></p>
-        <p> Levels: <span id="levels">pwr r0(+p0) | FR r0(+p0)</span></p>
+  <!-- ===== CORE HUD  ===== -->
+  <div id="ui">
+    <p> HP: <span id="hp">100</span></p>
+    <p> Score: <span id="score">0</span></p>
+    <p> Best: <span id="best">0</span></p>
+    <p> Best Time: <span id="bestTime">00:00</span></p>
+    <p> Levels: <span id="levels">pwr r0(+p0) | FR r0(+p0)</span></p>
+  </div>
+
+  <!-- ===== EXTRA HUD  ===== -->
+  <div id="hudExtra">
+    <span>Coins: <b id="coins">0</b></span>
+    <span>XP Bank: <b id="xpBank">0</b></span>
+    <span>Time: <b id="timer">00:00</b></span>
+  </div>
+
+  <!-- DASH HUD -->
+  <div id="dashHUD">Dash: <b id="dashState">Ready</b></div>
+
+  <!-- DEBUG OVERLAY (toggle with ` ) -->
+  <div id="debugHUD" class="hidden"></div>
+
+  <!-- ===== MAIN MENU  ===== -->
+  <div id="menu">
+    <h1>NEON ARENA</h1>
+    <p>Move with WASD / arrows, aim and shoot with mouse.</p>
+    <button id="startBtn">Start</button>
+
+    <!-- ===== MENU TABS  ===== -->
+    <div id="menuTabs">
+      <button id="tabPlay" class="tab active">Play</button>
+      <button id="tabShop" class="tab">Shop</button>
     </div>
 
-    <div id="hudExtra">
-        <span>Coins: <b id="coins">0</b></span>
-        <span>XP Bank: <b id="xpBank">0</b></span>
-        <span>Time: <b id="timer">00:00</b></span>
+    <!-- ===== PERMANENT SHOP  ===== -->
+    <div id="shopPanel" class="hidden">
+      <h2>Permanent upgrades (XP)</h2>
+      <p>XP Bank: <b id="xpBankMenu">0</b></p>
+
+      <!-- Mint Mastery: coin gain multiplier -->
+      <div class="shopRow">
+        <b>Mint Mastery</b><br>
+        Increase all coin gains (global). Softcaps after L10.
+        <div>Level: <b id="lvlMint">0</b></div>
+        <button id="buyMint">Buy (<span id="costMint">120</span> XP)</button>
+      </div>
+
+      <!-- Scholar's Seal: XP gain multiplier -->
+      <div class="shopRow">
+        <b>Scholar's Seal</b><br>
+        Increase all level gains (kills + survival). Softcaps after L12.
+        <div>Level: <b id="lvlScholar">0</b></div>
+        <button id="buyScholar">Buy (<span id="costScholar">180</span> XP)</button>
+      </div>
     </div>
+  </div>
 
-    <div id="menu">
-        <h1>NEON ARENA</h1>
-        <p>Move with WASD / arrows, aim and shoot with mouse.</p>
-        <button id="startBtn">Start</button>
-
-        <div id="pauseMenu" class="overlay hidden">
-            <h2>Paused</h2>
-            <p>Auto-fire: <b id="autoFireState">Off</b></p>
-            <div class="btnRow">
-                <button id="btnResume">Resume</button>
-                <button id="btnToggleFire">Toggle Auto-fire</button>
-                <button id="btnRestart">Restart</button>
-            </div>
-        </div>
-
-        <div id="menuTabs">
-            <button id="tabPlay" class="tab active">Play</button>
-            <button id="tabShop" class="tab">Shop</button>
-        </div>
-
-        <div id="shopPanel" class="hidden">
-            <h2>Permanent upgrades (XP)</h2>
-            <p>XP Bank: <b id="xpBankMenu">0</b></p>
-
-
-            <div class="shopRow">
-                <b>Mint Mastery</b><br>
-                Increase all coin gains (global). Softcaps after L10.
-                <div>Level: <b id="lvlMint">0</b></div>
-                <button id="buyMint">Buy (<span id="costMint">120</span> XP)</button>
-            </div>
-
-
-            <div class="shopRow">
-                <b>Scholar`s Seal</b><br>
-                Increase all level gains (kills + survival). Softcaps after L12.
-                <div>Level: <b id="lvlScholar">0</b></div>
-                <button id="buyScholar">Buy (<span id="costScholar">180</span> XP)</button>
-            </div>
-        </div>
+  <!-- ===== PAUSE OVERLAY  ===== -->
+  <div id="pauseMenu" class="overlay hidden">
+    <h2>Paused</h2>
+    <p>Auto-fire: <b id="autoFireState">Off</b></p>
+    <div class="btnRow">
+      <button id="btnResume">Resume</button>
+      <button id="btnToggleFire">Toggle Auto-fire</button>
+      <button id="btnRestart">Restart</button>
     </div>
+  </div>
 
-    <!--in run upgrades-->
-    <div id="runUpgrades" class="hidden">
-        <button id="buyPower">[1] Power +1 - <span id="costPower">50</span>$</button>
-        <button id="buyFire">[2] Fire Rate -0.02s - <span id="costFire">60</span>$</button>
-        <button id="buyUlt">[3] Ult Dmg +8 - <span id="costUlt">50</span>$</button>
-    </div>
-    <script src="script.js"></script>
+  <!-- ===== BOSS HP BAR  ===== -->
+  <div id="bossBar"><div id="bossFill"></div></div>
+
+  <!-- ===== IN-RUN COIN SHOP  ===== -->
+  <div id="runUpgrades" class="hidden">
+    <button id="buyPower">[1] Power +1 - <span id="costPower">50</span>$</button>
+    <button id="buyFire">[2] Fire Rate -0.02s - <span id="costFire">60</span>$</button>
+    <button id="buyUlt">[3] Ult Dmg +8 - <span id="costUlt">50</span>$</button>
+  </div>
+
+  <!-- ===== GAME SCRIPT ===== -->
+  <script src="script.js"></script>
 </body>
 </html>

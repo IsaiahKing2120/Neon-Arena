@@ -1,13 +1,20 @@
 /* ===== Base / Theme ===== */
 body {
   margin: 0;
+  padding: 0;
+  height: 100%;
+  min-height: 100vh;            
   overflow: hidden;
-  background: radial-gradient(circle at center, #0f1b2b, #070b12);
+  background-color: #070b12;    
+  background-image: radial-gradient(circle at center, #0f1b2b, #070b12);
+  background-repeat: no-repeat;
+  background-size: cover;       
+  background-attachment: fixed; 
   font-family: 'Courier New', Courier, monospace;
   color: hsl(167, 100%, 50%);
 }
 
-/* universal hide utility so JS can hide ANYTHING safely */
+
 .hidden { display: none !important; }
 
 /* ===== Canvas ===== */
@@ -17,7 +24,7 @@ body {
   display: block;
   width: 100vw;
   height: 100vh;
-  z-index: 0; /* keep canvas under UI layers */
+  z-index: 0; 
 }
 
 /* ===== HUD ===== */
@@ -28,14 +35,15 @@ body {
   font-size: 1.1rem;
   line-height: 1.4;
   text-shadow: 0 0 6px hsl(167, 100%, 50%);
-  z-index: 10; /* ensure above canvas */
+  z-index: 10;
 }
 
+/* ===== Extra HUD ===== */
 #hudExtra {
   position: fixed;
   top: 10px;
   right: 12px;
-  z-index: 10; /* above canvas, below menus */
+  z-index: 10;
   display: grid;
   gap: 4px;
   text-align: right;
@@ -55,8 +63,8 @@ body {
   color: white;
   text-align: center;
   font-size: 1.2rem;
-  z-index: 20;           /* above HUD/canvas */
-  pointer-events: auto;  /* accept clicks when visible */
+  z-index: 20;           
+  pointer-events: auto;  
 }
 #menu.hidden { pointer-events: none; }
 
@@ -66,7 +74,7 @@ body {
   text-shadow: 0 0 15px hsl(167, 100%, 50%);
 }
 
-/* Buttons */
+/* ===== Buttons ===== */
 button {
   margin-top: 20px;
   padding: 12px 24px;
@@ -102,11 +110,13 @@ button:hover {
   color: #000;
 }
 
+/* shop panel container */
 #shopPanel {
   margin-top: 12px;
   max-width: 720px;
 }
 #shopPanel.hidden { display: none; }
+
 
 .shopRow {
   margin-top: 12px;
@@ -131,7 +141,7 @@ button:hover {
   display: grid;
   place-items: center;
   color: #e7f7ff;
-  z-index: 30; /* sits above #menu when shown */
+  z-index: 30; 
 }
 .overlay.hidden { display: none; }
 
@@ -141,7 +151,7 @@ button:hover {
   margin-top: 10px;
 }
 
-/* ===== In-Run Upgrades ===== */
+/* ===== In-Run Upgrade Bar ===== */
 #runUpgrades {
   position: fixed;
   left: 50%;
@@ -168,3 +178,52 @@ button:hover {
   transition: 0.2s ease-in-out;
 }
 
+/* ===== Play → Game Fade ===== */
+#menu.fade-out { 
+  opacity: 0; 
+  pointer-events: none; 
+  transition: opacity .35s ease; 
+}
+
+/* ===== Boss Health Bar ===== */
+#bossBar {
+  position: fixed; top: 0; left: 0; width: 100%; height: 8px;
+  background: rgba(0,0,0,.35);
+  border-bottom: 1px solid #1a3340;
+  display: none;
+  z-index: 5;
+}
+#bossFill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff2d6f, #ffa242);
+}
+
+/* ===== Dash HUD ===== */
+#dashHUD {
+  position: fixed;
+  left: 12px;
+  bottom: 18px;
+  z-index: 12;
+  color: #e7f7ff;
+  text-shadow: 0 0 6px #00ffc6;
+  font-size: 0.95rem;
+}
+
+/* ===== Debug HUD (toggle with backtick) ===== */
+#debugHUD {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 50;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.25;
+  color: #d8f8ff;
+  background: rgba(0,0,0,0.55);
+  border: 1px solid #1a3340;
+  border-radius: 8px;
+  padding: 8px 10px;
+  white-space: pre;
+  max-width: 38ch;
+}
