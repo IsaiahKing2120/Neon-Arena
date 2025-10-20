@@ -15,6 +15,30 @@ Every run gets harder as you survive longer, and your skill earns you both tempo
 
 ---
 
+ What’s New in v0.3.0 [10/19/25]
+ Core Improvements
+
+— Major code cleanup and restructuring for readability
+— Simplified main loop logic and streamlined variable flow
+— Reorganized comments and section headers for faster dev navigation
+
+ Gameplay Additions
+
+— Dash ability with i-frames and cooldown (Shift key)
+— Triangle telegraph system for ranged enemies
+— Elite enemies with random modifiers: Hasty, Bulky, Splitter, and Volatile
+— Minute-based boss fights with scaling HP
+— Updated ultimate charge: passive over time plus on-kill boosts
+
+ Visuals & QoL
+
+— Particle bursts and refined camera shake
+— Dash HUD with live cooldown tracking
+— Debug overlay toggle (` key) for in-game stats
+— Elite glow outlines and telegraph visuals
+— Rebalanced enemy spawn pacing to smooth early-run difficulty
+
+
 ## Core Features (v0.2.0)
 - Core movement, shooting, and auto-fire toggle  
 - Three enemy types with distinct HP and behaviors  
